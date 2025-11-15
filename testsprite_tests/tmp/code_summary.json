@@ -1,0 +1,207 @@
+{
+  "tech_stack": [
+    "TypeScript",
+    "React",
+    "Vite",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "Radix UI",
+    "Supabase (Postgres, Auth, Storage, Edge Functions)",
+    "Deno (Supabase Edge Functions)",
+    "ESLint"
+  ],
+  "features": [
+    {
+      "name": "App Shell & Entry",
+      "description": "Bootstraps the React app and global styles.",
+      "files": [
+        "src/main.tsx",
+        "src/App.tsx",
+        "src/index.css",
+        "src/App.css",
+        "vite.config.ts",
+        "tailwind.config.ts"
+      ]
+    },
+    {
+      "name": "Navigation & Layout",
+      "description": "Header, footer, theme toggle and shared UI layout.",
+      "files": [
+        "src/components/Navbar.tsx",
+        "src/components/Footer.tsx",
+        "src/components/ThemeToggle.tsx"
+      ]
+    },
+    {
+      "name": "Product UI Components",
+      "description": "Cards and detail views for products and stats.",
+      "files": [
+        "src/components/ProductCard.tsx",
+        "src/components/StatsCard.tsx",
+        "src/pages/ProductDetail.tsx",
+        "src/pages/ProductForm.tsx"
+      ]
+    },
+    {
+      "name": "Pages & Routing",
+      "description": "Top-level pages for dashboard, inventory, orders, settings, etc.",
+      "files": [
+        "src/pages/Index.tsx",
+        "src/pages/Dashboard.tsx",
+        "src/pages/InventoryPage.tsx",
+        "src/pages/OrderDetails.tsx",
+        "src/pages/SalesOrder.tsx",
+        "src/pages/Receipts.tsx",
+        "src/pages/Settings.tsx",
+        "src/pages/Category.tsx",
+        "src/pages/BusinessType.tsx",
+        "src/pages/Profile.tsx",
+        "src/pages/NotFound.tsx"
+      ]
+    },
+    {
+      "name": "Auth & Conversations",
+      "description": "Authentication and chat/conversation pages.",
+      "files": [
+        "src/pages/Auth.tsx",
+        "src/pages/Chat.tsx",
+        "src/pages/Chat.css",
+        "src/pages/Conversations.tsx"
+      ]
+    },
+    {
+      "name": "POS Module",
+      "description": "Point of Sale related types and pages.",
+      "files": [
+        "src/types/pos.ts",
+        "src/pages/pos"
+      ]
+    },
+    {
+      "name": "Hooks",
+      "description": "Reusable hooks for auth, device, toast, debounce.",
+      "files": [
+        "src/hooks/useAuth.tsx",
+        "src/hooks/use-mobile.tsx",
+        "src/hooks/use-toast.ts",
+        "src/hooks/useDebounce.tsx"
+      ]
+    },
+    {
+      "name": "Utilities & Services",
+      "description": "Helper libraries for monitoring, offline sync, printing and general utils.",
+      "files": [
+        "src/lib/monitoring.ts",
+        "src/lib/offlineSync.ts",
+        "src/lib/print.ts",
+        "src/lib/utils.ts"
+      ]
+    },
+    {
+      "name": "Data",
+      "description": "Mock data sources for UI rendering and demos.",
+      "files": [
+        "src/data/mockData.ts"
+      ]
+    },
+    {
+      "name": "Integrations",
+      "description": "Supabase integration scaffolding and configuration.",
+      "files": [
+        "src/integrations/supabase",
+        "supabase/migrations/config.toml",
+        "supabase/functions"
+      ]
+    },
+    {
+      "name": "Analyze Product (Edge Function)",
+      "description": "Supabase Edge Function that analyzes a product image/name via Gemini and returns structured suggestions.",
+      "files": [
+        "supabase/functions/analyze-product/index.ts"
+      ],
+      "api_doc": {
+        "openapi": "3.0.0",
+        "info": {
+          "title": "Analyze Product Function",
+          "version": "1.0.0",
+          "description": "Analyze a product image and name, returning description and optional category/subcategory/variants."
+        },
+        "servers": [
+          { "url": "https://usvfjnwgvohgnqhcttav.functions.supabase.co" }
+        ],
+        "paths": {
+          "/functions/v1/analyze-product": {
+            "post": {
+              "summary": "Analyze product",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "properties": {
+                        "productName": { "type": "string" },
+                        "imageUrl": { "type": "string", "format": "uri" }
+                      },
+                      "required": ["productName", "imageUrl"]
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Analysis result",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "description": { "type": "string" },
+                          "category": { "type": "string" },
+                          "subcategory": { "type": "string" },
+                          "variants": { "type": "array", "items": { "type": "string" } }
+                        },
+                        "required": ["description"]
+                      }
+                    }
+                  }
+                },
+                "400": { "description": "Bad request: missing fields" },
+                "405": { "description": "Method not allowed" },
+                "500": { "description": "Server error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Supabase REST (Products)",
+      "description": "Auto-generated REST APIs for Postgres tables (e.g., products).",
+      "files": [
+        "supabase/migrations"
+      ],
+      "api_doc": {
+        "openapi": "3.0.0",
+        "info": { "title": "Supabase REST", "version": "1.0.0" },
+        "servers": [ { "url": "https://usvfjnwgvohgnqhcttav.supabase.co" } ],
+        "paths": {
+          "/rest/v1/products": {
+            "get": {
+              "summary": "List products",
+              "parameters": [
+                { "name": "select", "in": "query", "schema": { "type": "string" } },
+                { "name": "limit", "in": "query", "schema": { "type": "integer" } }
+              ],
+              "responses": { "200": { "description": "OK" } }
+            },
+            "post": {
+              "summary": "Create product",
+              "responses": { "201": { "description": "Created" } }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
