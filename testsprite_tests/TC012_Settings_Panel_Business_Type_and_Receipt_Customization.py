@@ -47,10 +47,11 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
+        frame = context.pages[-1]
         try:
-            await expect(page.locator('text=Business Type Successfully Updated').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Business Type Successfully Updated').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test case failed: The test plan execution has failed. Sellers could not configure business types, customize receipt templates, or update location preferences including geolocation as expected.')
+            raise AssertionError("Test case failed: Sellers could not configure business types, customize receipt templates, or update location preferences including geolocation as required by the test plan.")
         await asyncio.sleep(5)
     
     finally:

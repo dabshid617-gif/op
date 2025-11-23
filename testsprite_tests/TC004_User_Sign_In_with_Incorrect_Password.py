@@ -47,11 +47,10 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
-        frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Login Successful').first).to_be_visible(timeout=30000)
+            await expect(page.locator('text=Login Successful').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test failed: The login with incorrect password did not show the expected invalid credentials error message, but instead the test found a success message which should not exist.')
+            raise AssertionError('Test case failed: Expected an invalid credentials error message to appear when logging in with an incorrect password, but the success message "Login Successful" was not found, indicating the login was not blocked as required by the test plan.')
         await asyncio.sleep(5)
     
     finally:

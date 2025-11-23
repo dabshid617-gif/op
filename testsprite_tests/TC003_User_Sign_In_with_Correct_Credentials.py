@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Login Successful - Welcome Back!').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Login Successful - Welcome to Your Dashboard').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test case failed: User login did not succeed or session did not persist as expected. The expected successful login confirmation message was not found on the page.")
+            raise AssertionError("Test case failed: User login did not succeed or session did not persist as expected. The expected dashboard welcome message was not found after login and page reload.")
         await asyncio.sleep(5)
     
     finally:

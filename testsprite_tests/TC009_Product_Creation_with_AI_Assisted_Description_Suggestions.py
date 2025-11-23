@@ -47,10 +47,11 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
+        frame = context.pages[-1]
         try:
-            await expect(page.locator('text=AI Product Creation Successful').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=AI Product Creation Successful').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test failed: The product creation using AI suggestions did not complete successfully as per the test plan. Expected AI-generated descriptions, categories, image uploads, variant handling, and product visibility in inventory.")
+            raise AssertionError("Test case failed: The product creation using AI suggestions did not complete successfully as expected. The suggested descriptions, categories, image uploads, variant handling, or product visibility in inventory might have failed.")
         await asyncio.sleep(5)
     
     finally:

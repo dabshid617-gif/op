@@ -46,12 +46,15 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
+        # -> Look for any navigation or sign-up link or button to go to the sign-up page.
+        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
+        
+
         # --> Assertions to verify final state
-        frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Sign-up Successful! Welcome to your dashboard').first).to_be_visible(timeout=30000)
+            await expect(page.locator('text=Sign-up Successful! Welcome to your dashboard').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test case failed: The sign-up process did not complete successfully or the user was not redirected to the home/dashboard page as expected.')
+            raise AssertionError('Test case failed: The sign-up process did not complete successfully, and the user was not redirected to the home or dashboard page as expected.')
         await asyncio.sleep(5)
     
     finally:

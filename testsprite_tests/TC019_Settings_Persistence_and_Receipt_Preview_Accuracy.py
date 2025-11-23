@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Receipt preview updated successfully with new settings').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Settings changes saved successfully').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test case failed: Settings changes were not saved persistently or receipt preview did not update to reflect current receipt configuration as required by the test plan.")
+            raise AssertionError("Test case failed: Settings changes were not saved persistently or receipt preview did not update to reflect the current receipt configuration as required by the test plan.")
         await asyncio.sleep(5)
     
     finally:

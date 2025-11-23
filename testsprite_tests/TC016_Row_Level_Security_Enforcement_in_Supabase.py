@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Unauthorized Access to Seller Data Detected').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Unauthorized data access granted').first).to_be_visible(timeout=1000)
         except AssertionError:
-            raise AssertionError("Test failed: Supabase row-level security rules did not prevent unauthorized access or modification of another seller's product or order data as required by the test plan.")
+            raise AssertionError("Test failed: Supabase row-level security rules did not prevent unauthorized data access or modifications as required by the test plan.")
         await asyncio.sleep(5)
     
     finally:

@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Inventory Browsing Complete').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Inventory Browsing Successful').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test case failed: The test plan execution failed. Sellers could not browse inventory, add multiple products to cart, adjust quantities and discounts via numpad, or clear the cart as expected.")
+            raise AssertionError("Test case failed: Sellers cannot browse inventory, add multiple products to cart, adjust quantities and discounts via numpad, or clear cart as expected.")
         await asyncio.sleep(5)
     
     finally:

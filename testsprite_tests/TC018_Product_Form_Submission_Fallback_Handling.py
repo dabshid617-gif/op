@@ -47,10 +47,11 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
+        frame = context.pages[-1]
         try:
-            await expect(page.locator('text=Product Creation Successful').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Product created successfully after retry').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test failed: The product creation/editing form did not handle submission errors gracefully or support fallback retries as expected. The user was not informed of the error with a retry option, or the product was not created successfully after retry.")
+            raise AssertionError("Test case failed: The product creation/editing form did not handle submission errors gracefully or support fallback retries as expected. The success message after retry was not found, indicating the test plan requirements were not met.")
         await asyncio.sleep(5)
     
     finally:

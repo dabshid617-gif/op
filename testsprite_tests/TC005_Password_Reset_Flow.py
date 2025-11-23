@@ -47,10 +47,11 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
+        frame = context.pages[-1]
         try:
-            await expect(page.locator('text=Password reset successful! Please check your email for the reset link.').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Password Reset Successful!').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test case failed: Password reset request did not complete successfully as expected. The reset link email confirmation was not found on the page, indicating the password reset flow did not work.')
+            raise AssertionError("Test case failed: The password reset process did not complete successfully. The reset link email was not confirmed sent or the user could not log in with the new password as required by the test plan.")
         await asyncio.sleep(5)
     
     finally:

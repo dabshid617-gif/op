@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Chat conversation successfully created with seller')).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Chat conversation with seller created successfully').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test failed: The chat conversation was not automatically created upon viewing the product, or messages were not sent/received in real-time as required by the test plan.")
+            raise AssertionError('Test case failed: The chat conversation was not auto-created on product view as expected, or messages were not sent/received in real-time.')
         await asyncio.sleep(5)
     
     finally:

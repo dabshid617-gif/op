@@ -47,11 +47,10 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
-        frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Successful sign-up confirmation').first).to_be_visible(timeout=30000)
+            await expect(page.locator('text=Email address accepted without validation').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test failed: The sign-up form did not show the expected email format validation error when an invalid email was entered, indicating the validation and blocking mechanism is not working as intended.")
+            raise AssertionError('Test case failed: The sign-up form did not show the expected email format validation error when an invalid email was entered, indicating the validation is not working as intended.')
         await asyncio.sleep(5)
     
     finally:

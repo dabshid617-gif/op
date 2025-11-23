@@ -49,9 +49,9 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=UI Component Render Success').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=UI Components Rendered Successfully').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test case failed: The test plan execution failed to verify that all major UI components including product grids, forms, chat, POS, and dashboards render correctly and are usable on modern desktop and mobile browsers.")
+            raise AssertionError("Test case failed: The test plan execution has failed because the major UI components including product grids, forms, chat, POS, and dashboards did not render correctly or were not usable on modern desktop and mobile browsers as expected.")
         await asyncio.sleep(5)
     
     finally:

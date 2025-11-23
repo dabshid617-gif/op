@@ -49,7 +49,7 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Seller Profile Not Found').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Seller Profile Information Not Found').first).to_be_visible(timeout=30000)
         except AssertionError:
             raise AssertionError("Test case failed: Seller profile page did not display the expected personal info, business type, statistics, reviews, or product inventory as per the test plan.")
         await asyncio.sleep(5)

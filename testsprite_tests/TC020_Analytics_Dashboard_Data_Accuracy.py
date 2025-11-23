@@ -49,7 +49,7 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Data synchronization complete').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Sales data updated successfully').first).to_be_visible(timeout=1000)
         except AssertionError:
             raise AssertionError("Test case failed: Analytics dashboard did not correctly display sales, orders, receipts, and daily metrics aggregated from backend rollups for the logged-in seller as per the test plan.")
         await asyncio.sleep(5)

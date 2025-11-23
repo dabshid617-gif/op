@@ -48,9 +48,9 @@ async def run_test():
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
         try:
-            await expect(page.locator('text=Offline Order Sync Successful').first).to_be_visible(timeout=30000)
+            await expect(page.locator('text=Offline Orders Processed Successfully').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test case failed: Offline orders queue processing and synchronization did not complete successfully as per the test plan. Orders may not have been queued locally, receipts not generated, or synchronization with backend failed causing duplicates or data loss.')
+            raise AssertionError("Test failed: Offline orders queue processing and synchronization did not complete successfully as per the test plan. Orders may not have been queued locally, receipts not generated, or synchronization with backend failed causing duplicates or data loss.")
         await asyncio.sleep(5)
     
     finally:

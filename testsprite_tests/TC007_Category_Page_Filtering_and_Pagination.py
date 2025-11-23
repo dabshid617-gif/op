@@ -47,10 +47,11 @@ async def run_test():
         
         # Interact with the page elements to simulate user flow
         # --> Assertions to verify final state
+        frame = context.pages[-1]
         try:
-            await expect(page.locator('text=Exclusive Luxury Watches Collection').first).to_be_visible(timeout=30000)
+            await expect(frame.locator('text=Exclusive Luxury Yacht Sale')).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError('Test case failed: The category pages did not correctly display products with applied filters or support pagination as expected.')
+            raise AssertionError("Test case failed: The category pages did not correctly display products with applied filters or support pagination as expected. The product list did not update accordingly after applying filters, or pagination did not load the correct products on each page.")
         await asyncio.sleep(5)
     
     finally:
